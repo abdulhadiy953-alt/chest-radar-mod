@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "chestradar",
+  "version": "${version}",
+  "name": "Chest Radar & Auto-Open",
+  "description": "Shows nearby chests within 300 blocks and auto-opens them when in reach.",
+  "authors": ["Mod2"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mod2.chestradar.ChestRadarClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
