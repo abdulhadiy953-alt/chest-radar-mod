@@ -65,9 +65,8 @@ public class ChestRadarClient implements ClientModInitializer {
         while (toggleKey.consumeClick()) {
             enabled = !enabled;
             if (mc.player != null) {
-                mc.player.displayClientMessage(
-                        Component.translatable(enabled ? "msg.chestradar.enabled" : "msg.chestradar.disabled"),
-                        true
+                mc.player.sendSystemMessage(
+                        Component.translatable(enabled ? "msg.chestradar.enabled" : "msg.chestradar.disabled")
                 );
             }
             if (!enabled) {
@@ -85,7 +84,7 @@ public class ChestRadarClient implements ClientModInitializer {
             scanChests(mc);
         }
 
-        if (mc.screen == null && mc.gameMode != null && nearestChest != null && nearestDistance <= AUTO_OPEN_REACH) {
+        if (mc.gui.screen() == null && mc.gameMode != null && nearestChest != null && nearestDistance <= AUTO_OPEN_REACH) {
             long now = System.currentTimeMillis();
             Long lastTime = recentlyOpened.get(nearestChest);
             if (lastTime == null || now - lastTime > COOLDOWN_MS) {
